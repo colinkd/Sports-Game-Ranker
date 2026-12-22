@@ -733,9 +733,9 @@ input:checked+.tog-track::after{transform:translateX(14px)}
               <label class="tog tog-blue"><input type="checkbox" id="w-nfl-bon-on" checked onchange="toggleBonusSection('nfl-bon-nest',this)"/><span class="tog-track"></span></label>
             </div>
             <div id="nfl-bon-nest">
-              <div class="fw"><div class="fw-lbl">Sunday Night<span class="fw-sub">NBC</span></div><input type="number" class="fw-num" id="w-snf-val" value="300"/></div>
-              <div class="fw"><div class="fw-lbl">Monday Night<span class="fw-sub">ESPN / ABC</span></div><input type="number" class="fw-num" id="w-mnf-val" value="300"/></div>
-              <div class="fw"><div class="fw-lbl">Thursday Night<span class="fw-sub">Prime Video</span></div><input type="number" class="fw-num" id="w-tnf-val" value="300"/></div>
+              <div class="fw"><div class="fw-lbl">Sunday Night<span class="fw-sub">NBC</span></div><input type="number" class="fw-num" id="w-snf-val" value="100"/></div>
+              <div class="fw"><div class="fw-lbl">Monday Night<span class="fw-sub">ESPN / ABC</span></div><input type="number" class="fw-num" id="w-mnf-val" value="100"/></div>
+              <div class="fw"><div class="fw-lbl">Thursday Night<span class="fw-sub">Prime Video</span></div><input type="number" class="fw-num" id="w-tnf-val" value="100"/></div>
             </div>
           </div>
 
@@ -743,11 +743,11 @@ input:checked+.tog-track::after{transform:translateX(14px)}
           <div class="bonus-section" id="nfl-div-section" style="display:none">
             <div class="bonus-section-head">
               <div class="bonus-section-title">division &amp; conference</div>
-              <label class="tog tog-blue"><input type="checkbox" id="w-nfl-div-on" checked onchange="toggleBonusSection('nfl-div-nest',this)"/><span class="tog-track"></span></label>
+              <label class="tog tog-blue"><input type="checkbox" id="w-nfl-div-on" onchange="toggleBonusSection('nfl-div-nest',this)"/><span class="tog-track"></span></label>
             </div>
-            <div id="nfl-div-nest">
-              <div class="fw"><div class="fw-lbl">Divisional matchup</div><input type="number" class="fw-num" id="w-div-val" value="100"/></div>
-              <div class="fw"><div class="fw-lbl">Interconference<span class="fw-sub">AFC vs NFC</span></div><input type="number" class="fw-num" id="w-nfl-inter-val" value="100"/></div>
+            <div id="nfl-div-nest" style="display:none">
+              <div class="fw"><div class="fw-lbl">Divisional matchup</div><input type="number" class="fw-num" id="w-div-val" value="0"/></div>
+              <div class="fw"><div class="fw-lbl">Interconference<span class="fw-sub">AFC vs NFC</span></div><input type="number" class="fw-num" id="w-nfl-inter-val" value="0"/></div>
             </div>
           </div>
 
@@ -779,13 +779,15 @@ input:checked+.tog-track::after{transform:translateX(14px)}
           <!-- RANKINGS — CFB only -->
           <div class="bonus-section" id="ncaafb-bonuses-section" style="display:none">
             <div class="bonus-section-head">
-              <div class="bonus-section-title">ap rankings</div>
+              <div class="bonus-section-title">rankings &amp; postseason</div>
               <label class="tog tog-blue"><input type="checkbox" id="w-cfb-bon-on" checked onchange="toggleBonusSection('cfb-bon-nest',this)"/><span class="tog-track"></span></label>
             </div>
             <div id="cfb-bon-nest">
               <div class="fw"><div class="fw-lbl">Top 5 clash<span class="fw-sub">both teams top 5</span></div><input type="number" class="fw-num" id="w-cfb-top5" value="300"/></div>
-              <div class="fw"><div class="fw-lbl">Top 10<span class="fw-sub">either team top 10</span></div><input type="number" class="fw-num" id="w-cfb-top10" value="200"/></div>
-              <div class="fw"><div class="fw-lbl">Top 25<span class="fw-sub">either team top 25</span></div><input type="number" class="fw-num" id="w-cfb-top25" value="100"/></div>
+              <div class="fw"><div class="fw-lbl">Top 10<span class="fw-sub">both teams top 10</span></div><input type="number" class="fw-num" id="w-cfb-top10" value="200"/></div>
+              <div class="fw"><div class="fw-lbl">Top 25<span class="fw-sub">both teams top 25</span></div><input type="number" class="fw-num" id="w-cfb-top25" value="100"/></div>
+              <div class="fw"><div class="fw-lbl">Bowl game<span class="fw-sub">non-playoff bowls</span></div><input type="number" class="fw-num" id="w-cfb-bowl" value="100"/></div>
+              <div class="fw"><div class="fw-lbl">CFP game<span class="fw-sub">playoff rounds + title game</span></div><input type="number" class="fw-num" id="w-cfb-cfp" value="300"/></div>
             </div>
           </div>
           <div class="bonus-section" id="epl-bonuses-section" style="display:none">
@@ -995,7 +997,7 @@ var LEAGUE_CONFIGS = {
     chartMin:1350, chartMax:1700,
   },
   all: {
-    title: 'ALL SPORTS', version: 'all.v3.28', vdate: '2026-12-16',
+    title: 'ALL SPORTS', version: 'all.v3.29', vdate: '2026-12-17',
     icon: '🌈', storageKey: 'all', sport: null, league: null, calH: 2.5,
     showLeaguePass: true, showPlayoff: false, showNflBonuses: false,
     showWeekBar: false, showDateBar: true, seriesMax: 0,
@@ -1287,7 +1289,7 @@ var LEAGUE_CONFIGS = {
   },
 
   mlb: {
-    title: 'MLB', version: 'mlb.v1.22', vdate: '2026-12-16',
+    title: 'MLB', version: 'mlb.v1.23', vdate: '2026-12-17',
     icon: '⚾',
     storageKey: 'mlb',
     sport: 'baseball', league: 'mlb',
@@ -1419,7 +1421,7 @@ var LEAGUE_CONFIGS = {
   },
 
   nfl: {
-    title: 'NFL', version: 'nfl.v3.23', vdate: '2026-12-16',
+    title: 'NFL', version: 'nfl.v3.24', vdate: '2026-12-17',
     icon: '🏈',
     storageKey: 'nfl',
     sport: 'football', league: 'nfl',
@@ -1473,7 +1475,7 @@ var LEAGUE_CONFIGS = {
   },
 
   ncaafb: {
-    title: 'CFB', version: 'ncaafb.v1.22', vdate: '2026-12-16',
+    title: 'CFB', version: 'ncaafb.v1.23', vdate: '2026-12-17',
     icon: '🏈',
     storageKey: 'ncaafb',
     sport: 'football', league: 'college-football',
@@ -3284,10 +3286,13 @@ function resetFilters(){
   document.getElementById('w-game5').value=200;
   document.getElementById('w-cup').value=250;
   document.getElementById('w-nfl-bon-on').checked=true;
-  document.getElementById('w-snf-val').value=300;
-  document.getElementById('w-mnf-val').value=300;
-  document.getElementById('w-tnf-val').value=300;
-  document.getElementById('w-div-val').value=200;
+  document.getElementById('w-snf-val').value=100;
+  document.getElementById('w-mnf-val').value=100;
+  document.getElementById('w-tnf-val').value=100;
+  document.getElementById('w-div-val').value=0;
+  document.getElementById('w-nfl-inter-val').value=0;
+  document.getElementById('w-nfl-div-on').checked=false;
+  var _dn=document.getElementById('nfl-div-nest');if(_dn)_dn.style.display='none';
   document.getElementById('w-cup-on').checked=true;
   document.getElementById('w-ist-on').checked=true;
   document.getElementById('w-ist-val').value=250;
@@ -3630,7 +3635,7 @@ function processEvent(ev,tz){
   var lev=0,levLbl='';
 
   var gameNum=null,awaySerWins=null,homeSerWins=null;
-  var isCup=false,isPrimetime=false,isDivisional=false,isIST=false;
+  var isCup=false,isPrimetime=false,isDivisional=false,isIST=false,cfbPost='';
   var gameLeague=currentLeague==='all'?(LC.storageKey||LC.league||currentLeague):currentLeague;
 
   var EURO_LEAGUES_BONUS=['epl','laliga','bundesliga','seriea','ligue1'];
@@ -3663,14 +3668,14 @@ function processEvent(ev,tz){
 
   if(gameLeague==='mlb'){
     // MLB: divisional matchup bonus
-    var mlbBonOn=document.getElementById('w-nfl-bon-on')?document.getElementById('w-nfl-bon-on').checked:false;
+    var mlbBonOn=document.getElementById('w-mlb-bon-on')?document.getElementById('w-mlb-bon-on').checked:false;
     if(mlbBonOn){
       var awayDiv=null,homeDiv=null;
       LC.teams.forEach(function(t){
         if(t.abbr===ad.abbr)awayDiv=t.div;
         if(t.abbr===hd.abbr)homeDiv=t.div;
       });
-      var divVal=+(document.getElementById('w-div-val')?document.getElementById('w-div-val').value:0)||0;
+      var divVal=+(document.getElementById('w-mlb-div-val')?document.getElementById('w-mlb-div-val').value:0)||0;
       if(awayDiv&&homeDiv&&awayDiv===homeDiv&&divVal){
         lev+=divVal;levLbl='division rival';
       }
@@ -3727,8 +3732,18 @@ function processEvent(ev,tz){
       var top10Val=+(document.getElementById('w-cfb-top10')||{value:200}).value||0;
       var top25Val=+(document.getElementById('w-cfb-top25')||{value:100}).value||0;
       if(awayRank<=5&&homeRank<=5&&top5Val){lev+=top5Val;levLbl='top 5 clash';}
-      else if((awayRank<=10||homeRank<=10)&&top10Val){lev+=top10Val;levLbl='top 10';}
-      else if((awayRank<=25||homeRank<=25)&&top25Val){lev+=top25Val;levLbl='top 25';}
+      else if(awayRank<=10&&homeRank<=10&&top10Val){lev+=top10Val;levLbl='top 10';}
+      else if(awayRank<=25&&homeRank<=25&&top25Val){lev+=top25Val;levLbl='top 25';}
+      // postseason: College Football Playoff games vs. ordinary bowl games (Army-Navy isn't a bowl)
+      if(isPostseason){
+        var _hl=((comp.notes&&comp.notes[0]&&comp.notes[0].headline)||'')+' '+(ev.name||'')+' '+(ev.shortName||'');
+        var _cfp=/college football playoff|\bCFP\b|national championship/i.test(_hl);
+        if(_cfp||!/army.?navy/i.test(_hl)){
+          var _pv=+((document.getElementById(_cfp?'w-cfb-cfp':'w-cfb-bowl')||{value:0}).value)||0,_pl=_cfp?'CFP':'bowl';
+          cfbPost=_cfp?'cfp':'bowl';
+          if(_pv){lev+=_pv;levLbl=levLbl?levLbl+' + '+_pl:_pl;}
+        }
+      }
     }
   } else if(comp.series&&isPostseason){
     // NBA/WNBA playoff series
@@ -3795,14 +3810,14 @@ function processEvent(ev,tz){
     }
   }
 // Generic postseason bonus
-  if(isPostseason && levOn){
+  if(isPostseason && levOn && gameLeague!=='ncaafb'){
     var postBonus=+(document.getElementById('w-playoff-base')||{value:0}).value||0;
     lev += postBonus;
     if(!levLbl) levLbl = 'playoff';
     else levLbl += ' + playoff';
   }
   var tvBonusAmt=currentLeague==='all'?(+(tvBonusStore[gameLeague]||100)):(+(document.getElementById('w-tv-bonus').value||100));
-  var tvBonus=(isNat&&document.getElementById('w-tv-on').checked)?tvBonusAmt:0;
+  var tvBonus=(isNat&&document.getElementById('w-tv-on').checked&&gameLeague!=='nfl')?tvBonusAmt:0;
   var total=combined+lev+tvBonus;
 
   function pad2(n){return String(n).padStart(2,'0');}
@@ -3836,7 +3851,7 @@ function processEvent(ev,tz){
     watch:watch,isNat:isNat,watchTBD:watchTBD,
     lev:lev,levLbl:levLbl,tvBonus:tvBonus,
     gameNum:gameNum,awaySerWins:awaySerWins,homeSerWins:homeSerWins,
-    isCup:isCup,isPrimetime:isPrimetime,isDivisional:isDivisional,
+    isCup:isCup,isPrimetime:isPrimetime,isDivisional:isDivisional,cfbPost:cfbPost,
     gcalUrl:gcalUrl,total:total,score:total+Math.random()*10,
     cfbConfTag:(function(){
       if(gameLeague!=='ncaafb'&&currentLeague!=='ncaafb')return'';
@@ -4002,6 +4017,7 @@ function cardHtml(g,i){
         '<span class="rank-dot" style="background:'+g.dotColor+';border:'+getMedalBorder(rank)+'"></span>'+
         '<span class="game-rank-num" style="background:'+rc+';">#'+rank+'</span>'+
         (g.cfbConfTag&&(currentLeague==='ncaafb'||currentLeague==='all')?'<span style="font-family:var(--mono);font-size:9px;font-weight:700;color:var(--text-3);margin-left:4px">'+g.cfbConfTag+'</span>':'')+
+        (g.cfbPost?'<span class="g-badge '+(g.cfbPost==='cfp'?'badge-cup':'badge-tv')+'" style="margin-left:4px">'+(g.cfbPost==='cfp'?'CFP':'bowl game')+'</span>':'')+
         (g._euroLabel&&(currentLeague==='all')?'<span style="font-family:var(--mono);font-size:9px;font-weight:700;color:#1a6b3c;margin-left:4px">'+g._euroLabel+'</span>':'')+
         statusChip(g)+
         (g.gcalUrl?'<a href="'+g.gcalUrl+'" target="_blank" class="gcal-btn" title="Add to Google Calendar">📅 add to gcal</a>':'')+
@@ -4264,6 +4280,7 @@ function renderAllCard(g,i){
       '<span class="rank-dot" style="background:'+g.dotColor+';border:'+getMedalBorder(rank)+'"></span>'+
       '<span class="game-rank-num" style="background:'+rc+';">#'+rank+'</span>'+
       sportTag+
+      (g.cfbPost?'<span class="g-badge '+(g.cfbPost==='cfp'?'badge-cup':'badge-tv')+'" style="margin-left:4px">'+(g.cfbPost==='cfp'?'CFP':'bowl game')+'</span>':'')+
       statusChip(g)+
       (g.gcalUrl?'<a href="'+g.gcalUrl+'" target="_blank" class="gcal-btn">📅 add to gcal</a>':'')+
     '</div>'+
@@ -5254,6 +5271,8 @@ function switchLeague(lg){
   $sty('ist-section','display',LC.showIST?'block':'none');
   // Broadcast card: swap natl-tv-row <-> primetime-row
   $sty('natl-tv-row','display',lg!=='nfl'?'':'none');
+  var _tvOn=document.getElementById('w-tv-on'),_tvSec=_tvOn&&_tvOn.closest('.bonus-section');
+  if(_tvSec)_tvSec.style.display=(lg==='nfl')?'none':'';
   $sty('tv-nest','display',lg!=='nfl'?'':'none');
   $sty('nfl-bonuses-section','display',lg==='nfl'?'block':'none');
   $sty('nfl-div-section','display',lg==='nfl'?'block':'none');
